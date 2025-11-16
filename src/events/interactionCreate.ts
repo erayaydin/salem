@@ -4,10 +4,7 @@ export function registerInteractionCreateEvent(client: Client) {
   client.on(Events.InteractionCreate, async (interaction: Interaction) => {
     if (!interaction.isChatInputCommand()) return
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const commands = (interaction.client as any).commands as
-      | Map<string, { execute: (i: typeof interaction) => Promise<void> }>
-      | undefined
+    const commands = interaction.client.commands
 
     const command = commands?.get(interaction.commandName)
 
