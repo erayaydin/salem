@@ -8,13 +8,14 @@ import {
 } from 'discord.js'
 import { pingCommand } from './ping.js'
 import { playCommand } from './play.js'
+import { skipCommand } from './skip.js'
 
 export interface Command {
   data: SlashCommandBuilder
   execute: (interaction: ChatInputCommandInteraction) => Promise<void>
 }
 
-const allCommands: Command[] = [pingCommand, playCommand]
+const allCommands: Command[] = [pingCommand, playCommand, skipCommand]
 
 export async function registerSlashCommands(token: string, appId: string, guildId: string) {
   const rest = new REST({ version: '10' }).setToken(token)
