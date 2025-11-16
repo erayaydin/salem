@@ -7,13 +7,14 @@ import {
   Collection,
 } from 'discord.js'
 import { pingCommand } from './ping.js'
+import { playCommand } from './play.js'
 
 export interface Command {
   data: SlashCommandBuilder
   execute: (interaction: ChatInputCommandInteraction) => Promise<void>
 }
 
-const allCommands: Command[] = [pingCommand]
+const allCommands: Command[] = [pingCommand, playCommand]
 
 export async function registerSlashCommands(token: string, appId: string, guildId: string) {
   const rest = new REST({ version: '10' }).setToken(token)

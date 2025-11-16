@@ -7,6 +7,8 @@ import { registerInteractionCreateEvent } from './events/interactionCreate.js'
 import { registerMessageLoggingEvents } from './events/messageLogging.js'
 import { registerMemberLoggingEvents } from './events/memberLogging.js'
 import { registerVoiceLoggingEvents } from './events/voiceLogging.js'
+import { registerVoiceUpdateEvents } from './events/voiceUpdate.js'
+import { createLavalinkManager } from './modules/music/client.js'
 
 async function main() {
   const env = loadEnv()
@@ -24,15 +26,28 @@ async function main() {
 
   attachCommandsToClient(client)
 
+  createLavalinkManager(
+    client,
+    env.DISCORD_APP_ID,
+    env.LAVALINK_HOST,
+    env.LAVALINK_PORT,
+    env.LAVALINK_PASSWORD,
+    env.LAVALINK_SECURE,
+  )
+
   registerReadyEvent(client)
   registerInteractionCreateEvent(client)
   registerMessageLoggingEvents(client, env.LOG_CHANNEL_ID)
   registerMemberLoggingEvents(client, env.LOG_CHANNEL_ID)
   registerVoiceLoggingEvents(client, env.LOG_CHANNEL_ID)
+  registerVoiceUpdateEvents(client)
+
+  await client.login(env.DISCORD_TOKEN)
 
   await registerSlashCommands(env.DISCORD_TOKEN, env.DISCORD_APP_ID, env.DISCORD_GUILD_ID)
 
-  await client.login(env.DISCORD_TOKEN)
+  client.on('error', console.error)
+  client.on('debug', console.debug)
 }
 
 main().catch((err) => {
