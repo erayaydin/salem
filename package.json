@@ -5,5 +5,8 @@
   "keywords": ["salem", "discord"],
   "author": "Eray Aydın <erayaydinn@protonmail.com> (https://era.yayd.in)",
   "license": "MIT",
-  "packageManager": "pnpm@10.14.0"
+  "packageManager": "pnpm@10.14.0",
+  "dependencies": {
+    "discord.js": "^14.24.2"
+  }
 }
