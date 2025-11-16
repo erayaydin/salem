@@ -121,6 +121,7 @@ export function createLavalinkManager(
   })
 
   manager.on('queueEnd', (player) => {
+    // TODO: update latest /nowplaying embed to show track ended
     console.log(`[Lavalink] Queue ended in guild ${player.guildId}`)
 
     if (logChannelId) {
