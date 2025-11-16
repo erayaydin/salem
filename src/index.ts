@@ -6,6 +6,7 @@ import { registerReadyEvent } from './events/ready.js'
 import { registerInteractionCreateEvent } from './events/interactionCreate.js'
 import { registerMessageLoggingEvents } from './events/messageLogging.js'
 import { registerMemberLoggingEvents } from './events/memberLogging.js'
+import { registerVoiceLoggingEvents } from './events/voiceLogging.js'
 
 async function main() {
   const env = loadEnv()
@@ -27,6 +28,7 @@ async function main() {
   registerInteractionCreateEvent(client)
   registerMessageLoggingEvents(client, env.LOG_CHANNEL_ID)
   registerMemberLoggingEvents(client, env.LOG_CHANNEL_ID)
+  registerVoiceLoggingEvents(client, env.LOG_CHANNEL_ID)
 
   await registerSlashCommands(env.DISCORD_TOKEN, env.DISCORD_APP_ID, env.DISCORD_GUILD_ID)
 
