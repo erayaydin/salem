@@ -2,7 +2,10 @@
   "name": "salem",
   "version": "0.1.0",
   "main": "index.js",
-  "keywords": ["salem", "discord"],
+  "keywords": [
+    "salem",
+    "discord"
+  ],
   "author": "Eray Aydın <erayaydinn@protonmail.com> (https://era.yayd.in)",
   "license": "MIT",
   "packageManager": "pnpm@10.14.0",
