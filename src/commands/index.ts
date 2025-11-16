@@ -11,6 +11,7 @@ import { playCommand } from './play.js'
 import { skipCommand } from './skip.js'
 import { stopCommand } from './stop.js'
 import { nowPlayingCommand } from './nowPlaying.js'
+import { queueCommand } from './queue.js'
 
 export interface Command {
   data: SlashCommandBuilder
@@ -23,6 +24,7 @@ const allCommands: Command[] = [
   skipCommand,
   stopCommand,
   nowPlayingCommand,
+  queueCommand,
 ]
 
 export async function registerSlashCommands(token: string, appId: string, guildId: string) {
