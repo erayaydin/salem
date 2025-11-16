@@ -33,6 +33,7 @@ async function main() {
     env.LAVALINK_PORT,
     env.LAVALINK_PASSWORD,
     env.LAVALINK_SECURE,
+    env.LOG_CHANNEL_ID,
   )
 
   registerReadyEvent(client)
