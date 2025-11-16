@@ -1,32 +1,35 @@
 import 'dotenv/config'
-import { Client, GatewayIntentBits, Partials, Events } from 'discord.js'
+import { Client, GatewayIntentBits, Partials } from 'discord.js'
+import { loadEnv } from './config/env.js'
+import { attachCommandsToClient, registerSlashCommands } from './commands/index.js'
+import { registerReadyEvent } from './events/ready.js'
+import { registerInteractionCreateEvent } from './events/interactionCreate.js'
 
-const token = process.env.DISCORD_TOKEN
-if (!token) {
-  throw new Error('DISCORD_TOKEN must be defined in the environment variables')
+async function main() {
+  const env = loadEnv()
+
+  const client = new Client({
+    intents: [
+      GatewayIntentBits.Guilds,
+      GatewayIntentBits.GuildMessages,
+      GatewayIntentBits.MessageContent,
+      GatewayIntentBits.GuildMembers,
+      GatewayIntentBits.GuildVoiceStates,
+    ],
+    partials: [Partials.Channel, Partials.Message, Partials.GuildMember],
+  })
+
+  attachCommandsToClient(client)
+
+  registerReadyEvent(client)
+  registerInteractionCreateEvent(client)
+
+  await registerSlashCommands(env)
+
+  await client.login(env.DISCORD_TOKEN)
 }
 
-const client = new Client({
-  intents: [
-    GatewayIntentBits.Guilds,
-    GatewayIntentBits.GuildMessages,
-    GatewayIntentBits.MessageContent,
-    GatewayIntentBits.GuildMembers,
-    GatewayIntentBits.GuildVoiceStates,
-  ],
-  partials: [Partials.Channel, Partials.Message, Partials.GuildMember],
+main().catch((err) => {
+  console.error('Fatal error in main():', err)
+  process.exit(1)
 })
-
-client.once(Events.ClientReady, (c) => {
-  console.log(`✅ Logged in as ${c.user.tag}`)
-})
-
-client.on(Events.MessageCreate, async (message) => {
-  if (message.author.bot) return
-
-  if (message.content === '!ping') {
-    await message.reply('Pong!')
-  }
-})
-
-client.login(token)
